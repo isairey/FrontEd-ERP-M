@@ -29,6 +29,11 @@ import DependenciasList from "../../modules/dependencias/pages/DependenciasList"
 import TesoreriaList from "../../modules/tesoreria/pages/TesoreriaList";
 
 
+// Recursos Humanos
+import RecursosHumanosList from "../../modules/recursoshumanos/pages/RecursosHumanosList";
+
+
+
 export default function AppRouter() {
   // Temporalmente en true para desarrollo
   const isAuthenticated = true;
@@ -62,6 +67,8 @@ export default function AppRouter() {
           <Route path="ciudadanos" element={<CiudadanosList />} />
 
           <Route path="oficios" element={<OficiosList />} />
+
+          <Route path="rh" element={<RecursosHumanosList />} />
 
           <Route
             path="dependencias"
