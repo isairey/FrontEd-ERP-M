@@ -89,7 +89,7 @@ export default function RecursosHumanosList() {
               color: "#111827",
             }}
           >
-            Recursos Humanos
+           
           </Typography>
 
           <Typography

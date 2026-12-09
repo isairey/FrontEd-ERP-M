@@ -88,7 +88,7 @@ export default function UsuariosList() {
               color: "#111827",
             }}
           >
-            Usuarios
+            
           </Typography>
 
           <Typography
