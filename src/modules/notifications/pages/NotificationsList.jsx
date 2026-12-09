@@ -86,7 +86,7 @@ export default function NotificationsList() {
               color: "#111827",
             }}
           >
-            Notificaciones
+            
           </Typography>
 
           <Typography
