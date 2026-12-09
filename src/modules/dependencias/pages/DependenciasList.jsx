@@ -1,6 +1,7 @@
+import { useState } from "react";
+
 import {
   Box,
-  Grid,
   Paper,
   Typography,
   Button,
@@ -9,6 +10,10 @@ import {
   Avatar,
   Chip,
   IconButton,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
 } from "@mui/material";
 
 import {
@@ -20,7 +25,7 @@ import {
   Visibility,
 } from "@mui/icons-material";
 
-const dependencias = [
+const dependenciasIniciales = [
   {
     id: 1,
     nombre: "Tesorería Municipal",
@@ -66,6 +71,68 @@ const dependencias = [
 ];
 
 export default function DependenciasList() {
+  const [dependencias, setDependencias] =
+    useState(dependenciasIniciales);
+
+  const [search, setSearch] =
+    useState("");
+
+  const [open, setOpen] =
+    useState(false);
+
+  const [form, setForm] =
+    useState({
+      nombre: "",
+      responsable: "",
+      empleados: "",
+    });
+
+  const handleOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+
+    setForm({
+      nombre: "",
+      responsable: "",
+      empleados: "",
+    });
+  };
+
+  const handleCreate = () => {
+    if (
+      !form.nombre.trim() ||
+      !form.responsable.trim()
+    ) {
+      return;
+    }
+
+    const nuevaDependencia = {
+      id: Date.now(),
+      nombre: form.nombre,
+      responsable: form.responsable,
+      empleados:
+        Number(form.empleados) || 0,
+      estado: "Activa",
+    };
+
+    setDependencias((prev) => [
+      nuevaDependencia,
+      ...prev,
+    ]);
+
+    handleClose();
+  };
+
+  const dependenciasFiltradas =
+    dependencias.filter((dep) =>
+      dep.nombre
+        .toLowerCase()
+        .includes(search.toLowerCase())
+    );
+
   return (
     <Box>
       {/* HEADER */}
@@ -73,7 +140,8 @@ export default function DependenciasList() {
         sx={{
           mb: 4,
           display: "flex",
-          justifyContent: "space-between",
+          justifyContent:
+            "space-between",
           alignItems: "center",
           flexWrap: "wrap",
           gap: 2,
@@ -87,7 +155,7 @@ export default function DependenciasList() {
               color: "#111827",
             }}
           >
-           
+            
           </Typography>
 
           <Typography
@@ -96,15 +164,17 @@ export default function DependenciasList() {
               color: "#6B7280",
             }}
           >
-            Administración de dependencias municipales
+            Administración de
+            dependencias municipales
           </Typography>
         </Box>
 
         <Button
           variant="contained"
           startIcon={<Add />}
+          onClick={handleOpen}
           sx={{
-            backgroundColor: "#4E38A4",
+            bgcolor: "#4E38A4",
             textTransform: "none",
             fontWeight: 700,
             borderRadius: 3,
@@ -112,7 +182,7 @@ export default function DependenciasList() {
             height: 48,
 
             "&:hover": {
-              backgroundColor: "#402C8B",
+              bgcolor: "#402C8B",
             },
           }}
         >
@@ -120,70 +190,103 @@ export default function DependenciasList() {
         </Button>
       </Box>
 
-      {/* KPIs */}
-      <Grid container spacing={3}>
-        {[
-          {
-            titulo: "Dependencias",
-            valor: "18",
-          },
-          {
-            titulo: "Empleados",
-            valor: "620",
-          },
-          {
-            titulo: "Activas",
-            valor: "18",
-          },
-        ].map((item) => (
-          <Grid
-            item
-            xs={12}
-            md={4}
-            key={item.titulo}
+      {/* KPIS */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns:
+            "repeat(auto-fit,minmax(250px,1fr))",
+          gap: 3,
+          mb: 4,
+        }}
+      >
+        <Paper
+          elevation={0}
+          sx={{
+            p: 3,
+            border: "1px solid #E5E7EB",
+            borderRadius: 4,
+          }}
+        >
+          <Typography
+            color="#6B7280"
           >
-            <Paper
-              elevation={0}
-              sx={{
-                p: 3,
-                borderRadius: 4,
-                border: "1px solid #E5E7EB",
-                height: 120,
+            Dependencias
+          </Typography>
 
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-              }}
-            >
-              <Typography
-                sx={{
-                  color: "#6B7280",
-                }}
-              >
-                {item.titulo}
-              </Typography>
+          <Typography
+            sx={{
+              mt: 1,
+              fontSize: "2rem",
+              fontWeight: 800,
+            }}
+          >
+            {dependencias.length}
+          </Typography>
+        </Paper>
 
-              <Typography
-                sx={{
-                  mt: 1,
-                  fontSize: "2rem",
-                  fontWeight: 800,
-                  color: "#111827",
-                }}
-              >
-                {item.valor}
-              </Typography>
-            </Paper>
-          </Grid>
-        ))}
-      </Grid>
+        <Paper
+          elevation={0}
+          sx={{
+            p: 3,
+            border: "1px solid #E5E7EB",
+            borderRadius: 4,
+          }}
+        >
+          <Typography
+            color="#6B7280"
+          >
+            Empleados
+          </Typography>
+
+          <Typography
+            sx={{
+              mt: 1,
+              fontSize: "2rem",
+              fontWeight: 800,
+            }}
+          >
+            {dependencias.reduce(
+              (acc, dep) =>
+                acc + dep.empleados,
+              0
+            )}
+          </Typography>
+        </Paper>
+
+        <Paper
+          elevation={0}
+          sx={{
+            p: 3,
+            border: "1px solid #E5E7EB",
+            borderRadius: 4,
+          }}
+        >
+          <Typography
+            color="#6B7280"
+          >
+            Activas
+          </Typography>
+
+          <Typography
+            sx={{
+              mt: 1,
+              fontSize: "2rem",
+              fontWeight: 800,
+              color: "#4E38A4",
+            }}
+          >
+            {dependencias.length}
+          </Typography>
+        </Paper>
+      </Box>
 
       {/* BUSCADOR */}
       <Paper
         elevation={0}
         sx={{
-          mt: 4,
           p: 2,
+          mb: 4,
           borderRadius: 4,
           border: "1px solid #E5E7EB",
         }}
@@ -191,6 +294,12 @@ export default function DependenciasList() {
         <TextField
           fullWidth
           placeholder="Buscar dependencia..."
+          value={search}
+          onChange={(e) =>
+            setSearch(
+              e.target.value
+            )
+          }
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
@@ -202,48 +311,51 @@ export default function DependenciasList() {
       </Paper>
 
       {/* TARJETAS */}
-      <Grid
-  container
-  spacing={4}
->
-  {dependencias.map((dep) => (
-    <Grid
-      size={{
-        xs: 12,
-        md: 6,
-        lg: 4,
-      }}
-      key={dep.id}
-    >
+      <Box
+        sx={{
+          display: "grid",
+
+          gridTemplateColumns:
+            "repeat(auto-fit,minmax(380px,1fr))",
+
+          gap: 4,
+        }}
+      >
+        {dependenciasFiltradas.map(
+          (dep) => (
             <Paper
+              key={dep.id}
               elevation={0}
               sx={{
-                width: "100%",
-                height: 410,
+                minHeight: 410,
 
                 p: 4,
 
                 display: "flex",
-                flexDirection: "column",
+
+                flexDirection:
+                  "column",
 
                 borderRadius: 5,
 
-                border: "1px solid #E5E7EB",
+                border:
+                  "1px solid #E5E7EB",
 
-                backgroundColor: "#FFFFFF",
-
-                transition: "all .25s ease",
+                transition:
+                  "all .25s ease",
 
                 "&:hover": {
-                  borderColor: "#4E38A4",
+                  borderColor:
+                    "#4E38A4",
+
                   transform:
                     "translateY(-3px)",
+
                   boxShadow:
                     "0 20px 40px rgba(17,24,39,.06)",
                 },
               }}
             >
-              {/* ENCABEZADO */}
               <Box
                 display="flex"
                 justifyContent="space-between"
@@ -251,7 +363,9 @@ export default function DependenciasList() {
               >
                 <Avatar
                   sx={{
-                    bgcolor: "#4E38A4",
+                    bgcolor:
+                      "#4E38A4",
+
                     width: 64,
                     height: 64,
                   }}
@@ -260,23 +374,31 @@ export default function DependenciasList() {
                 </Avatar>
 
                 <Chip
-                  label={dep.estado}
+                  label={
+                    dep.estado
+                  }
                   sx={{
-                    backgroundColor:
+                    bgcolor:
                       "#F1EEFF",
-                    color: "#4E38A4",
+
+                    color:
+                      "#4E38A4",
+
                     fontWeight: 600,
                   }}
                 />
               </Box>
 
-              {/* NOMBRE */}
               <Box mt={4}>
                 <Typography
                   sx={{
-                    fontSize: "1.25rem",
+                    fontSize:
+                      "1.25rem",
+
                     fontWeight: 700,
-                    color: "#111827",
+
+                    color:
+                      "#111827",
                   }}
                 >
                   {dep.nombre}
@@ -285,21 +407,24 @@ export default function DependenciasList() {
                 <Typography
                   sx={{
                     mt: 1,
-                    color: "#6B7280",
-                    lineHeight: 1.8,
+                    color:
+                      "#6B7280",
                   }}
                 >
-                  Dependencia registrada dentro
-                  del sistema ERP Municipal.
+                  Dependencia
+                  registrada dentro
+                  del ERP Municipal.
                 </Typography>
               </Box>
 
-              {/* RESPONSABLE */}
               <Box mt={4}>
                 <Typography
                   sx={{
-                    color: "#9CA3AF",
-                    fontSize: ".85rem",
+                    color:
+                      "#9CA3AF",
+
+                    fontSize:
+                      ".85rem",
                   }}
                 >
                   Responsable
@@ -308,80 +433,171 @@ export default function DependenciasList() {
                 <Typography
                   sx={{
                     mt: 1,
+
                     fontWeight: 600,
-                    color: "#111827",
                   }}
                 >
-                  {dep.responsable}
+                  {
+                    dep.responsable
+                  }
                 </Typography>
               </Box>
 
-              {/* EMPLEADOS */}
               <Box
                 sx={{
                   mt: 3,
-                  display: "flex",
-                  alignItems: "center",
+
+                  display:
+                    "flex",
+
                   gap: 1,
+
+                  alignItems:
+                    "center",
                 }}
               >
-                <People
-                  sx={{
-                    color: "#6B7280",
-                  }}
-                />
+                <People />
 
-                <Typography
-                  sx={{
-                    color: "#6B7280",
-                  }}
-                >
-                  {dep.empleados} empleados
+                <Typography color="#6B7280">
+                  {
+                    dep.empleados
+                  }{" "}
+                  empleados
                 </Typography>
               </Box>
 
-              {/* ACCIONES */}
               <Box
                 sx={{
                   mt: "auto",
-                  pt: 4,
 
-                  display: "flex",
+                  display:
+                    "flex",
+
                   gap: 2,
+
+                  pt: 4,
                 }}
               >
-                <IconButton
-                  sx={{
-                    backgroundColor:
-                      "#F3F4F6",
-
-                    "&:hover": {
-                      backgroundColor:
-                        "#E5E7EB",
-                    },
-                  }}
-                >
+                <IconButton>
                   <Visibility />
                 </IconButton>
 
-                <IconButton
-                  sx={{
-                    backgroundColor:
-                      "#F3F4F6",
-
-                    "&:hover": {
-                      backgroundColor:
-                        "#E5E7EB",
-                    },
-                  }}
-                >
+                <IconButton>
                   <Edit />
                 </IconButton>
               </Box>
             </Paper>
-          </Grid>
-        ))}
-      </Grid>
+          )
+        )}
+      </Box>
+
+      {/* MODAL */}
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        fullWidth
+        maxWidth="sm"
+      >
+        <DialogTitle>
+          Nueva Dependencia
+        </DialogTitle>
+
+        <DialogContent>
+          <Box
+            sx={{
+              mt: 2,
+
+              display: "flex",
+
+              flexDirection:
+                "column",
+
+              gap: 3,
+            }}
+          >
+            <TextField
+              label="Nombre"
+
+              value={form.nombre}
+
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  nombre:
+                    e.target
+                      .value,
+                })
+              }
+            />
+
+            <TextField
+              label="Responsable"
+
+              value={
+                form.responsable
+              }
+
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  responsable:
+                    e.target
+                      .value,
+                })
+              }
+            />
+
+            <TextField
+              type="number"
+
+              label="Empleados"
+
+              value={
+                form.empleados
+              }
+
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  empleados:
+                    e.target
+                      .value,
+                })
+              }
+            />
+          </Box>
+        </DialogContent>
+
+        <DialogActions
+          sx={{ p: 3 }}
+        >
+          <Button
+            onClick={
+              handleClose
+            }
+          >
+            Cancelar
+          </Button>
+
+          <Button
+            variant="contained"
+            onClick={
+              handleCreate
+            }
+            sx={{
+              bgcolor:
+                "#4E38A4",
+
+              "&:hover": {
+                bgcolor:
+                  "#402C8B",
+              },
+            }}
+          >
+            Guardar
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 }
