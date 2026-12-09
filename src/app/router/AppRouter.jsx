@@ -25,6 +25,10 @@ import OficiosList from "../../modules/oficios/pages/OficiosList";
 // Dependencias
 import DependenciasList from "../../modules/dependencias/pages/DependenciasList";
 
+// Tesoreria
+import TesoreriaList from "../../modules/tesoreria/pages/TesoreriaList";
+
+
 export default function AppRouter() {
   // Temporalmente en true para desarrollo
   const isAuthenticated = true;
@@ -53,7 +57,7 @@ export default function AppRouter() {
 
           <Route path="roles" element={<RolesList />} />
 
-          
+          <Route path="tesoreria" element={<TesoreriaList />} />
 
           <Route path="ciudadanos" element={<CiudadanosList />} />
 
