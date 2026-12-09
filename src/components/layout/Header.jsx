@@ -10,6 +10,8 @@ import {
   Menu,
   MenuItem,
   Divider,
+  TextField,
+  InputAdornment,
 } from "@mui/material";
 
 import {
@@ -27,6 +29,9 @@ export default function Header() {
   const [anchorEl, setAnchorEl] =
     useState(null);
 
+  const [search, setSearch] =
+    useState("");
+
   const open = Boolean(anchorEl);
 
   const handleOpenMenu = (event) => {
@@ -41,6 +46,20 @@ export default function Header() {
     handleCloseMenu();
 
     navigate("/");
+  };
+
+  const handleSearch = (event) => {
+    if (event.key === "Enter") {
+      const value = search.trim();
+
+      if (!value) return;
+
+      navigate(
+        `/buscar?q=${encodeURIComponent(
+          value
+        )}`
+      );
+    }
   };
 
   const fecha = new Date().toLocaleDateString(
@@ -64,7 +83,8 @@ export default function Header() {
 
         alignItems: "center",
 
-        justifyContent: "space-between",
+        justifyContent:
+          "space-between",
 
         backgroundColor: "#FFFFFF",
 
@@ -82,7 +102,7 @@ export default function Header() {
             lineHeight: 1,
           }}
         >
-            ERP Municipal
+          ERP Municipal
         </Typography>
 
         <Typography
@@ -106,53 +126,45 @@ export default function Header() {
         }}
       >
         {/* BUSCADOR */}
-        <Box
-          onClick={() =>
-            navigate("/buscar")
+        <TextField
+          size="small"
+          placeholder="Buscar..."
+
+          value={search}
+
+          onChange={(e) =>
+            setSearch(e.target.value)
           }
+
+          onKeyDown={handleSearch}
+
           sx={{
-            display: "flex",
-            alignItems: "center",
+            width: 320,
 
-            px: 2,
-
-            height: 42,
-
-            width: 260,
-
-            borderRadius: 2,
-
-            backgroundColor:
-              "#F3F4F6",
-
-            color: "#9CA3AF",
-
-            cursor: "pointer",
-
-            transition:
-              "all .2s ease",
-
-            "&:hover": {
+            "& .MuiOutlinedInput-root": {
               backgroundColor:
-                "#E5E7EB",
+                "#F3F4F6",
+
+              borderRadius: 2,
+
+              "& fieldset": {
+                border: "none",
+              },
             },
           }}
-        >
-          <Search
-            sx={{
-              fontSize: 20,
-              mr: 1,
-            }}
-          />
 
-          <Typography
-            sx={{
-              fontSize: ".9rem",
-            }}
-          >
-            Buscar...
-          </Typography>
-        </Box>
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search
+                  sx={{
+                    color: "#6B7280",
+                  }}
+                />
+              </InputAdornment>
+            ),
+          }}
+        />
 
         {/* NOTIFICACIONES */}
         <IconButton
@@ -161,7 +173,6 @@ export default function Header() {
           }
           sx={{
             width: 42,
-
             height: 42,
 
             border:
@@ -174,7 +185,9 @@ export default function Header() {
             badgeContent={3}
             sx={{
               "& .MuiBadge-badge": {
-                bgcolor: "#4E38A4",
+                backgroundColor:
+                  "#4E38A4",
+
                 color: "#FFFFFF",
               },
             }}
@@ -188,9 +201,7 @@ export default function Header() {
           onClick={handleOpenMenu}
           sx={{
             display: "flex",
-
             alignItems: "center",
-
             gap: 1.5,
 
             pl: 2,
@@ -206,7 +217,6 @@ export default function Header() {
               bgcolor: "#4E38A4",
 
               width: 42,
-
               height: 42,
 
               fontWeight: 700,
@@ -267,12 +277,7 @@ export default function Header() {
               handleCloseMenu();
             }}
           >
-            <Person
-              sx={{
-                mr: 1,
-              }}
-            />
-
+            <Person sx={{ mr: 1 }} />
             Mi Perfil
           </MenuItem>
 
@@ -286,11 +291,8 @@ export default function Header() {
             }}
           >
             <Settings
-              sx={{
-                mr: 1,
-              }}
+              sx={{ mr: 1 }}
             />
-
             Configuración
           </MenuItem>
 
@@ -299,12 +301,7 @@ export default function Header() {
           <MenuItem
             onClick={handleLogout}
           >
-            <Logout
-              sx={{
-                mr: 1,
-              }}
-            />
-
+            <Logout sx={{ mr: 1 }} />
             Cerrar Sesión
           </MenuItem>
         </Menu>

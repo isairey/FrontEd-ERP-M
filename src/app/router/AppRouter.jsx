@@ -38,6 +38,8 @@ import NotificacionesList from "../../modules/notifications/pages/NotificationsL
 import ProfileView from "../../modules/profile/pages/ProfileView";
 
 
+// SearchView
+import SearchView from "../../modules/search/pages/SearchView";
 
 
 export default function AppRouter() {
@@ -79,6 +81,8 @@ export default function AppRouter() {
           <Route path="notificaciones" element={<NotificacionesList />} />
 
           <Route path="perfil" element={<ProfileView />} />
+
+          <Route path="buscar" element={<SearchView />} />
 
           <Route
             path="dependencias"
