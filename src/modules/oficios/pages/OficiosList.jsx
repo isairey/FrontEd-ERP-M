@@ -94,7 +94,7 @@ export default function OficiosList() {
               color: "#111827",
             }}
           >
-            Oficios
+            
           </Typography>
 
           <Typography

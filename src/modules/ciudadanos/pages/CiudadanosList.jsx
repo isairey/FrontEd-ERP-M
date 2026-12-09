@@ -88,7 +88,7 @@ export default function CiudadanosList() {
               color: "#111827",
             }}
           >
-            Ciudadanos
+            
           </Typography>
 
           <Typography

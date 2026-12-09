@@ -87,7 +87,7 @@ export default function DependenciasList() {
               color: "#111827",
             }}
           >
-            Dependencias
+           
           </Typography>
 
           <Typography

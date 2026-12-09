@@ -28,7 +28,7 @@ export default function ProfileView() {
             color: "#111827",
           }}
         >
-          Mi Perfil
+          
         </Typography>
 
         <Typography

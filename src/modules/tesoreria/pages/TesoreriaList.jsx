@@ -88,7 +88,7 @@ export default function TesoreriaList() {
               color: "#111827",
             }}
           >
-            Tesorería
+            
           </Typography>
 
           <Typography
