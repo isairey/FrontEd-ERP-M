@@ -1,18 +1,48 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
   Box,
   Typography,
   Avatar,
   IconButton,
   Badge,
+  Menu,
+  MenuItem,
+  Divider,
 } from "@mui/material";
 
 import {
   NotificationsNone,
   Search,
   KeyboardArrowDown,
+  Person,
+  Settings,
+  Logout,
 } from "@mui/icons-material";
 
 export default function Header() {
+  const navigate = useNavigate();
+
+  const [anchorEl, setAnchorEl] =
+    useState(null);
+
+  const open = Boolean(anchorEl);
+
+  const handleOpenMenu = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleCloseMenu = () => {
+    setAnchorEl(null);
+  };
+
+  const handleLogout = () => {
+    handleCloseMenu();
+
+    navigate("/");
+  };
+
   const fecha = new Date().toLocaleDateString(
     "es-MX",
     {
@@ -34,8 +64,7 @@ export default function Header() {
 
         alignItems: "center",
 
-        justifyContent:
-          "space-between",
+        justifyContent: "space-between",
 
         backgroundColor: "#FFFFFF",
 
@@ -49,22 +78,19 @@ export default function Header() {
           sx={{
             fontSize: "1.5rem",
             fontWeight: 700,
-
             color: "#111827",
-
             lineHeight: 1,
           }}
         >
-          Dashboard
+            ERP Municipal
         </Typography>
 
         <Typography
           sx={{
             mt: 0.5,
-
             color: "#6B7280",
-
             fontSize: ".85rem",
+            textTransform: "capitalize",
           }}
         >
           {fecha}
@@ -81,6 +107,9 @@ export default function Header() {
       >
         {/* BUSCADOR */}
         <Box
+          onClick={() =>
+            navigate("/buscar")
+          }
           sx={{
             display: "flex",
             alignItems: "center",
@@ -97,6 +126,16 @@ export default function Header() {
               "#F3F4F6",
 
             color: "#9CA3AF",
+
+            cursor: "pointer",
+
+            transition:
+              "all .2s ease",
+
+            "&:hover": {
+              backgroundColor:
+                "#E5E7EB",
+            },
           }}
         >
           <Search
@@ -117,8 +156,12 @@ export default function Header() {
 
         {/* NOTIFICACIONES */}
         <IconButton
+          onClick={() =>
+            navigate("/notificaciones")
+          }
           sx={{
             width: 42,
+
             height: 42,
 
             border:
@@ -131,9 +174,7 @@ export default function Header() {
             badgeContent={3}
             sx={{
               "& .MuiBadge-badge": {
-                backgroundColor:
-                  "#4E38A4",
-
+                bgcolor: "#4E38A4",
                 color: "#FFFFFF",
               },
             }}
@@ -144,6 +185,7 @@ export default function Header() {
 
         {/* USUARIO */}
         <Box
+          onClick={handleOpenMenu}
           sx={{
             display: "flex",
 
@@ -177,9 +219,7 @@ export default function Header() {
             <Typography
               sx={{
                 fontWeight: 700,
-
                 fontSize: ".92rem",
-
                 color: "#111827",
               }}
             >
@@ -189,7 +229,6 @@ export default function Header() {
             <Typography
               sx={{
                 fontSize: ".8rem",
-
                 color: "#6B7280",
               }}
             >
@@ -203,6 +242,72 @@ export default function Header() {
             }}
           />
         </Box>
+
+        {/* MENÚ */}
+        <Menu
+          anchorEl={anchorEl}
+          open={open}
+          onClose={handleCloseMenu}
+          PaperProps={{
+            sx: {
+              mt: 1,
+
+              minWidth: 220,
+
+              borderRadius: 3,
+
+              border:
+                "1px solid #E5E7EB",
+            },
+          }}
+        >
+          <MenuItem
+            onClick={() => {
+              navigate("/perfil");
+              handleCloseMenu();
+            }}
+          >
+            <Person
+              sx={{
+                mr: 1,
+              }}
+            />
+
+            Mi Perfil
+          </MenuItem>
+
+          <MenuItem
+            onClick={() => {
+              navigate(
+                "/configuracion"
+              );
+
+              handleCloseMenu();
+            }}
+          >
+            <Settings
+              sx={{
+                mr: 1,
+              }}
+            />
+
+            Configuración
+          </MenuItem>
+
+          <Divider />
+
+          <MenuItem
+            onClick={handleLogout}
+          >
+            <Logout
+              sx={{
+                mr: 1,
+              }}
+            />
+
+            Cerrar Sesión
+          </MenuItem>
+        </Menu>
       </Box>
     </Box>
   );

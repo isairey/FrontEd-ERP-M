@@ -28,9 +28,17 @@ import DependenciasList from "../../modules/dependencias/pages/DependenciasList"
 // Tesoreria
 import TesoreriaList from "../../modules/tesoreria/pages/TesoreriaList";
 
-
 // Recursos Humanos
 import RecursosHumanosList from "../../modules/recursoshumanos/pages/RecursosHumanosList";
+
+// Notificaciones
+import NotificacionesList from "../../modules/notifications/pages/NotificationsList";
+
+// Configuración
+//import ConfiguracionList from "../../modules/configuracion/pages/ConfiguracionList";
+
+// Reportes
+//import ReportesList from "../../modules/reportes/pages/ReportesList";
 
 
 
@@ -69,6 +77,8 @@ export default function AppRouter() {
           <Route path="oficios" element={<OficiosList />} />
 
           <Route path="rh" element={<RecursosHumanosList />} />
+
+          <Route path="notificaciones" element={<NotificacionesList />} />
 
           <Route
             path="dependencias"
