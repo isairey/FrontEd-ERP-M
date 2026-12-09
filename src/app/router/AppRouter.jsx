@@ -43,6 +43,9 @@ import SearchView from "../../modules/search/pages/SearchView";
 // SettingView
 import SettingView from "../../modules/settings/pages/SettingsView";
 
+// DependenciasView
+import DependenciasView from "../../modules/verdependencia/pages/DependenciasView";
+
 
 
 export default function AppRouter() {
@@ -88,6 +91,11 @@ export default function AppRouter() {
           <Route path="buscar" element={<SearchView />} />
 
           <Route path="configuracion" element={<SettingView />} />
+
+          <Route
+  path="/dependenciasview/:id"
+  element={<DependenciasView />}
+/>
 
           <Route
             path="dependencias"
