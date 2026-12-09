@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   Box,
   Paper,
@@ -6,6 +8,10 @@ import {
   Button,
   Divider,
   TextField,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
 } from "@mui/material";
 
 import {
@@ -17,6 +23,35 @@ import {
 } from "@mui/icons-material";
 
 export default function ProfileView() {
+  const [open, setOpen] =
+    useState(false);
+
+  const [profile, setProfile] =
+    useState({
+      nombre:
+        "Administrador General",
+
+      correo:
+        "administrador@municipio.gob.mx",
+
+      rol: "Administrador",
+
+      dependencia:
+        "Dirección de Tecnologías de la Información",
+    });
+
+  const handleOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const handleSave = () => {
+    setOpen(false);
+  };
+
   return (
     <Box>
       {/* HEADER */}
@@ -41,7 +76,7 @@ export default function ProfileView() {
         </Typography>
       </Box>
 
-      {/* CABECERA DEL PERFIL */}
+      {/* PERFIL */}
       <Paper
         elevation={0}
         sx={{
@@ -71,7 +106,7 @@ export default function ProfileView() {
             fontWeight: 700,
           }}
         >
-          A
+          {profile.nombre.charAt(0)}
         </Avatar>
 
         <Box sx={{ flex: 1 }}>
@@ -82,7 +117,7 @@ export default function ProfileView() {
               color: "#111827",
             }}
           >
-            Administrador General
+            {profile.nombre}
           </Typography>
 
           <Typography
@@ -91,7 +126,7 @@ export default function ProfileView() {
               color: "#6B7280",
             }}
           >
-            administrador@municipio.gob.mx
+            {profile.correo}
           </Typography>
 
           <Typography
@@ -100,13 +135,14 @@ export default function ProfileView() {
               color: "#9CA3AF",
             }}
           >
-            Dirección de Tecnologías de la Información
+            {profile.dependencia}
           </Typography>
         </Box>
 
         <Button
           variant="contained"
           startIcon={<Edit />}
+          onClick={handleOpen}
           sx={{
             bgcolor: "#4E38A4",
 
@@ -159,30 +195,32 @@ export default function ProfileView() {
         >
           <TextField
             label="Nombre Completo"
-            value="Administrador General"
-            fullWidth
+            value={profile.nombre}
             disabled
+            fullWidth
           />
 
           <TextField
             label="Correo"
-            value="administrador@municipio.gob.mx"
-            fullWidth
+            value={profile.correo}
             disabled
+            fullWidth
           />
 
           <TextField
             label="Rol"
-            value="Administrador"
-            fullWidth
+            value={profile.rol}
             disabled
+            fullWidth
           />
 
           <TextField
             label="Dependencia"
-            value="Dirección de TI"
-            fullWidth
+            value={
+              profile.dependencia
+            }
             disabled
+            fullWidth
           />
         </Box>
 
@@ -192,10 +230,12 @@ export default function ProfileView() {
         <Box
           sx={{
             display: "grid",
+
             gridTemplateColumns: {
               xs: "1fr",
               md: "repeat(3,1fr)",
             },
+
             gap: 3,
           }}
         >
@@ -203,8 +243,11 @@ export default function ProfileView() {
             elevation={0}
             sx={{
               p: 3,
+
               borderRadius: 4,
+
               bgcolor: "#FAFAFC",
+
               border: "1px solid #E5E7EB",
             }}
           >
@@ -215,16 +258,12 @@ export default function ProfileView() {
               }}
             />
 
-            <Typography
-              fontWeight={700}
-            >
+            <Typography fontWeight={700}>
               Usuario
             </Typography>
 
-            <Typography
-              color="#6B7280"
-            >
-              Administrador
+            <Typography color="#6B7280">
+              {profile.rol}
             </Typography>
           </Paper>
 
@@ -232,8 +271,11 @@ export default function ProfileView() {
             elevation={0}
             sx={{
               p: 3,
+
               borderRadius: 4,
+
               bgcolor: "#FAFAFC",
+
               border: "1px solid #E5E7EB",
             }}
           >
@@ -244,16 +286,12 @@ export default function ProfileView() {
               }}
             />
 
-            <Typography
-              fontWeight={700}
-            >
+            <Typography fontWeight={700}>
               Correo
             </Typography>
 
-            <Typography
-              color="#6B7280"
-            >
-              institucional
+            <Typography color="#6B7280">
+              Institucional
             </Typography>
           </Paper>
 
@@ -261,8 +299,11 @@ export default function ProfileView() {
             elevation={0}
             sx={{
               p: 3,
+
               borderRadius: 4,
+
               bgcolor: "#FAFAFC",
+
               border: "1px solid #E5E7EB",
             }}
           >
@@ -273,15 +314,11 @@ export default function ProfileView() {
               }}
             />
 
-            <Typography
-              fontWeight={700}
-            >
+            <Typography fontWeight={700}>
               Seguridad
             </Typography>
 
-            <Typography
-              color="#6B7280"
-            >
+            <Typography color="#6B7280">
               Acceso total
             </Typography>
           </Paper>
@@ -289,7 +326,7 @@ export default function ProfileView() {
 
         <Divider sx={{ my: 4 }} />
 
-        {/* ÁREA */}
+        {/* DEPENDENCIA */}
         <Box
           sx={{
             display: "flex",
@@ -304,20 +341,115 @@ export default function ProfileView() {
           />
 
           <Box>
-            <Typography
-              fontWeight={700}
-            >
+            <Typography fontWeight={700}>
               Dependencia
             </Typography>
 
-            <Typography
-              color="#6B7280"
-            >
-              Dirección de Tecnologías de la Información
+            <Typography color="#6B7280">
+              {profile.dependencia}
             </Typography>
           </Box>
         </Box>
       </Paper>
+
+      {/* MODAL */}
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        fullWidth
+        maxWidth="sm"
+      >
+        <DialogTitle>
+          Editar Perfil
+        </DialogTitle>
+
+        <DialogContent>
+          <Box
+            sx={{
+              mt: 2,
+
+              display: "flex",
+
+              flexDirection:
+                "column",
+
+              gap: 3,
+            }}
+          >
+            <TextField
+              label="Nombre"
+
+              value={profile.nombre}
+
+              onChange={(e) =>
+                setProfile({
+                  ...profile,
+                  nombre:
+                    e.target.value,
+                })
+              }
+            />
+
+            <TextField
+              label="Correo"
+
+              value={profile.correo}
+
+              onChange={(e) =>
+                setProfile({
+                  ...profile,
+                  correo:
+                    e.target.value,
+                })
+              }
+            />
+
+            <TextField
+              label="Dependencia"
+
+              value={
+                profile.dependencia
+              }
+
+              onChange={(e) =>
+                setProfile({
+                  ...profile,
+                  dependencia:
+                    e.target.value,
+                })
+              }
+            />
+          </Box>
+        </DialogContent>
+
+        <DialogActions
+          sx={{
+            p: 3,
+          }}
+        >
+          <Button
+            onClick={handleClose}
+          >
+            Cancelar
+          </Button>
+
+          <Button
+            variant="contained"
+
+            onClick={handleSave}
+
+            sx={{
+              bgcolor: "#4E38A4",
+
+              "&:hover": {
+                bgcolor: "#402C8B",
+              },
+            }}
+          >
+            Guardar Cambios
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 }
