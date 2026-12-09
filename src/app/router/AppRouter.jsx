@@ -34,11 +34,9 @@ import RecursosHumanosList from "../../modules/recursoshumanos/pages/RecursosHum
 // Notificaciones
 import NotificacionesList from "../../modules/notifications/pages/NotificationsList";
 
-// Configuración
-//import ConfiguracionList from "../../modules/configuracion/pages/ConfiguracionList";
+// ProfileView
+import ProfileView from "../../modules/profile/pages/ProfileView";
 
-// Reportes
-//import ReportesList from "../../modules/reportes/pages/ReportesList";
 
 
 
@@ -79,6 +77,8 @@ export default function AppRouter() {
           <Route path="rh" element={<RecursosHumanosList />} />
 
           <Route path="notificaciones" element={<NotificacionesList />} />
+
+          <Route path="perfil" element={<ProfileView />} />
 
           <Route
             path="dependencias"
