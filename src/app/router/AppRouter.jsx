@@ -46,6 +46,12 @@ import SettingView from "../../modules/settings/pages/SettingsView";
 // DependenciasView
 import DependenciasView from "../../modules/verdependencia/pages/DependenciasView";
 
+// Módulo 2: Trámites y Constancias
+import TramitesBandejaPage from "../../modules/tramites/pages/TramitesBandejaPage";
+import NuevoTramitePage from "../../modules/tramites/pages/NuevoTramitePage";
+import CatalogoTiposPage from "../../modules/tramites/pages/CatalogoTiposPage";
+import TramiteDetallePage from "../../modules/tramites/pages/TramiteDetallePage";
+
 
 
 export default function AppRouter() {
@@ -101,6 +107,12 @@ export default function AppRouter() {
             path="dependencias"
             element={<DependenciasList />}
           />
+
+          {/* Módulo 2: Trámites y Constancias */}
+          <Route path="tramites" element={<TramitesBandejaPage />} />
+          <Route path="tramites/nuevo" element={<NuevoTramitePage />} />
+          <Route path="tramites/catalogo" element={<CatalogoTiposPage />} />
+          <Route path="tramites/:id" element={<TramiteDetallePage />} />
         </Route>
 
         {/* 404 */}

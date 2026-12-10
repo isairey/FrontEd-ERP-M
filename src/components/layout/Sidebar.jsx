@@ -13,6 +13,7 @@ import {
   People,
   Shield,
   AttachEmail,
+  Assignment,
   AccountBalance,
   Engineering,
 } from "@mui/icons-material";
@@ -41,6 +42,11 @@ const menu = [
         icon: <Groups />,
         label: "Ciudadanos",
         path: "/ciudadanos",
+      },
+      {
+        icon: <Assignment />,
+        label: "Trámites y Constancias",
+        path: "/tramites",
       },
       {
         icon: <AttachEmail />,
